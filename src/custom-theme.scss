@@ -1,0 +1,31 @@
+
+// Custom Theming for Angular Material
+// For more information: https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+
+   @include mat.form-field-overrides((
+    container-height : 10px,
+    container-vertical-padding : 10px,
+    container-text-size : 14px,
+    outlined-container-shape : 4px,
+    outlined-focus-outline-color : hsl(169, 82%, 27%),
+  ));
+
+  // @include mat.dialog-overrides((
+  //   container-color: hsl(187, 24%, 22%),
+  // ));
+  @include mat.checkbox-overrides((
+    label-text-size : 14px
+  ))
+}
